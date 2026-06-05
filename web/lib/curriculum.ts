@@ -79,7 +79,7 @@ export const CURRICULUM: ChapterMeta[] = [
     slug: "s_full-integration",
     num: "s_full",
     title: { zh: "集成完整 Agent", en: "Integrated full agent" },
-    available: false,
+    available: true,
   },
   {
     slug: "appendix-a-extensions-as-mcp-servers",
@@ -88,7 +88,7 @@ export const CURRICULUM: ChapterMeta[] = [
       zh: "附录 A · 扩展即 MCP 服务器",
       en: "Appendix A · Extensions as MCP servers",
     },
-    available: false,
+    available: true,
   },
   {
     slug: "appendix-b-upstream-map",
@@ -97,7 +97,7 @@ export const CURRICULUM: ChapterMeta[] = [
       zh: "附录 B · 上游源码导读地图",
       en: "Appendix B · Upstream source-reading map",
     },
-    available: false,
+    available: true,
   },
 ];
 

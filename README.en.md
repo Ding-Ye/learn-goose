@@ -29,9 +29,9 @@ English · [中文](./README.md)
 | s08 | [Session persistence](docs/en/s08-session-persistence.md) | Schema-versioned session storage (conversation / metadata / tokens) | ✅ |
 | s09 | [Context compaction](docs/en/s09-context-compaction.md) | Summarizing old messages past a threshold, preserving recent ones | ✅ |
 | s10 | [Recipe system](docs/en/s10-recipe-system.md) | YAML parameterized agent configs + template substitution | ✅ |
-| s_full | Integrated full agent | Wiring the mechanisms above into a runnable CLI agent | ⏳ |
-| A | [Appendix A · Extensions as MCP servers](docs/en/appendix-a-extensions-as-mcp-servers.md) | goose's defining choice: no native tools — every capability is an MCP server | ⏳ |
-| B | [Appendix B · Upstream source-reading map](docs/en/appendix-b-upstream-map.md) | Each chapter ↔ upstream file/line ranges, plus a tour of uncovered modules | ⏳ |
+| s_full | Integrated full agent | Wiring the mechanisms above into a runnable CLI agent | ✅ |
+| A | [Appendix A · Extensions as MCP servers](docs/en/appendix-a-extensions-as-mcp-servers.md) | goose's defining choice: no native tools — every capability is an MCP server | ✅ |
+| B | [Appendix B · Upstream source-reading map](docs/en/appendix-b-upstream-map.md) | Each chapter ↔ upstream file/line ranges, plus a tour of uncovered modules | ✅ |
 
 > ✅ = doc and code ready; ⏳ = planned. The progressive implementation for each chapter lives in `agents/sNN-<slug>/`.
 

@@ -29,9 +29,9 @@
 | s08 | [会话持久化](docs/zh/s08-session-persistence.md) | 带 schema 版本的会话存储（对话 / 元数据 / token） | ✅ |
 | s09 | [上下文压缩](docs/zh/s09-context-compaction.md) | 超过阈值时摘要旧消息、保留近期 | ✅ |
 | s10 | [Recipe 配方系统](docs/zh/s10-recipe-system.md) | YAML 参数化 agent 配置 + 模板替换 | ✅ |
-| s_full | 集成完整 Agent | 把以上机制接成一个可运行的 CLI agent | ⏳ |
-| A | [附录 A · 扩展即 MCP 服务器](docs/zh/appendix-a-extensions-as-mcp-servers.md) | goose 的标志性设计：没有原生工具，一切皆 MCP 服务器 | ⏳ |
-| B | [附录 B · 上游源码导读地图](docs/zh/appendix-b-upstream-map.md) | 每章 ↔ 上游文件/行号对照，外加未覆盖模块巡览 | ⏳ |
+| s_full | 集成完整 Agent | 把以上机制接成一个可运行的 CLI agent | ✅ |
+| A | [附录 A · 扩展即 MCP 服务器](docs/zh/appendix-a-extensions-as-mcp-servers.md) | goose 的标志性设计：没有原生工具，一切皆 MCP 服务器 | ✅ |
+| B | [附录 B · 上游源码导读地图](docs/zh/appendix-b-upstream-map.md) | 每章 ↔ 上游文件/行号对照，外加未覆盖模块巡览 | ✅ |
 
 > ✅ = 文档与代码已就绪；⏳ = 规划中。每章的渐进式实现见 `agents/sNN-<slug>/`。
 
