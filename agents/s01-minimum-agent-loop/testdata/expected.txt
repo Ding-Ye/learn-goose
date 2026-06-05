@@ -1,0 +1,17 @@
+# Expected output SHAPE for: s01 -v "use the echo tool to say pong"
+#
+# LLM output is non-deterministic, so this is the *shape* of a successful run,
+# not a byte-exact transcript. The load-bearing facts you should see:
+#   1. one "-> echo {...}" line  (the model requested the echo tool)
+#   2. one "<- pong" line         (the tool ran and returned)
+#   3. a final assistant line / printed answer that mentions the tool result
+#   4. the loop ends on its own (no "exceeded MaxTurns" error)
+#
+# A typical -v run on stderr+stdout looks like:
+
+[s01] provider=anthropic model=claude-sonnet-4-6 url=
+[turn 0] assistant: I'll use the echo tool.
+[turn 0] -> echo map[text:pong]
+[turn 0] <- pong
+[turn 1] assistant: The echo tool returned: pong
+The echo tool returned: pong

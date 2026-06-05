@@ -1,0 +1,72 @@
+# learn-goose
+
+> A Go re-implementation of [block/goose](https://github.com/block/goose)'s Rust agent engine, built one mechanism per chapter, each paired with a reading of the upstream Rust source.
+
+English · [中文](./README.md)
+
+## What this is
+
+[goose](https://github.com/block/goose) is block's open-source AI agent framework (desktop / CLI / API) written in Rust. It connects to 15+ LLM providers and mounts 70+ extensions over the Model Context Protocol (MCP). Its core engine (`crates/goose/src/`) is nearly 190K lines of Rust — overwhelming to read head-on.
+
+`learn-goose` does not teach you how to *use* goose. It teaches you how its engine grows from scratch. We re-implement that engine in Go **progressively**: each chapter is a self-contained Go module that adds exactly one mechanism, with a bilingual six-section explainer doc and a matching **reading of the upstream Rust source**. By the end, the goose engine stops being black magic.
+
+- **Teaching target**: upstream `crates/goose/src/` (the agent engine), pinned at SHA `6251e563479d525398dd59ce5b729d7f8e14c5c9`.
+- **Teaching skeleton**: Go (each chapter ≤1000 LOC, no cross-chapter imports; each session re-declares the small set of shared types it needs).
+- **Production implementation**: upstream Rust. Every chapter bridges the two.
+- **Wire shape**: Anthropic `/v1/messages`.
+
+## Curriculum
+
+| # | Chapter | Mechanism | Doc |
+|---|---------|-----------|-----|
+| s01 | [Minimum agent reply loop](docs/en/s01-minimum-agent-loop.md) | The reply-loop skeleton (send → reply → run tool & loop, else stop) | ✅ |
+| s02 | Message & content types | The MessageContent tagged union + Anthropic wire-shape serialization | ⏳ |
+| s03 | Provider abstraction + streaming | The `Provider` interface + streaming chunks + real Anthropic SSE | ⏳ |
+| s04 | System prompt templating | `text/template` rendering of the system prompt + user overrides | ⏳ |
+| s05 | MCP extension client | A stdio JSON-RPC MCP client (goose has no native tools) | ⏳ |
+| s06 | Tool dispatch router | Tool categorization + routing + correlating responses by id | ⏳ |
+| s07 | Tool approval & permissions | An approval gate + decision cache (once / always) + read-only auto-pass | ⏳ |
+| s08 | Session persistence | Schema-versioned session storage (conversation / metadata / tokens) | ⏳ |
+| s09 | Context compaction | Summarizing old messages past a threshold, preserving recent ones | ⏳ |
+| s10 | Recipe system | YAML parameterized agent configs + template substitution | ⏳ |
+| s_full | Integrated full agent | Wiring the mechanisms above into a runnable CLI agent | ⏳ |
+| A | [Appendix A · Extensions as MCP servers](docs/en/appendix-a-extensions-as-mcp-servers.md) | goose's defining choice: no native tools — every capability is an MCP server | ⏳ |
+| B | [Appendix B · Upstream source-reading map](docs/en/appendix-b-upstream-map.md) | Each chapter ↔ upstream file/line ranges, plus a tour of uncovered modules | ⏳ |
+
+> ✅ = doc and code ready; ⏳ = planned. The progressive implementation for each chapter lives in `agents/sNN-<slug>/`.
+
+## Quickstart
+
+Every chapter is a standalone Go module you can `go run` directly:
+
+```bash
+cd agents/s01-minimum-agent-loop
+go run . "list files in this repo"
+```
+
+s01 defaults to a built-in fake provider, so the reply loop runs fully offline. To use a real LLM, set `ANTHROPIC_API_KEY` and pick a backend with `-provider`:
+
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...
+go run . -provider anthropic "list files in this repo"
+```
+
+## Web viewer
+
+The repo ships a Next.js docs viewer (bilingual, with an upstream source-reading view) under `web/`:
+
+```bash
+cd web
+npm install
+npm run dev
+# open http://localhost:3000
+```
+
+## Acknowledgements
+
+- Upstream project [block/goose](https://github.com/block/goose), licensed under Apache-2.0. This repo is a pedagogical Go re-implementation of its engine; all upstream source excerpts remain copyright Block, Inc.
+- Pedagogy inspired by [shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code).
+
+## License
+
+[MIT](./LICENSE) © 2026 Ding-Ye
