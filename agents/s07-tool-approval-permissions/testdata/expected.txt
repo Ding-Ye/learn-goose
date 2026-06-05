@@ -1,0 +1,21 @@
+# Expected output for: go run .   (the approval-gate demo)
+#
+# Like s05/s06 (and unlike s01), s07's demo is fully deterministic — it feeds a
+# fixed list of tool requests through the approval gate with a scripted "human",
+# so this transcript is byte-exact. The load-bearing facts you should see:
+#
+#   1. read   -> "(read-only)": the auto-approve fast path, no prompt at all.
+#   2. write  -> "(asked)":  not cached, so the gate awaits the human (always_allow).
+#   3. write  -> "(cached)": SAME tool again, now served from the PermissionStore
+#                            with NO prompt — proof the always_allow verdict stuck.
+#   4. delete -> "(asked)" + "declined": the human refused (deny_once), so the
+#                tool NEVER runs and the model gets back the verbatim
+#                DeclinedResponse with is_error=true.
+#
+# The contrast between request #2 "(asked)" and #3 "(cached)" is the whole point
+# of the chapter: a cached "always" decision skips the human entirely.
+
+[s07] read   (read-only) -> ok: contents of notes.txt
+[s07] write  (asked) -> ok: wrote a.txt
+[s07] write  (cached) -> ok: wrote b.txt
+[s07] delete (asked) -> declined: The user has declined to run this tool. DO NOT attempt to call this tool again. If there are no alternative methods to proceed, clearly explain the situation and STOP.

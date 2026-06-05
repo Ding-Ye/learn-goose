@@ -1,0 +1,18 @@
+# Expected output for: go run .   (the tool-dispatch demo)
+#
+# Fully deterministic — no LLM, no subprocess. The demo feeds the router a batch
+# of three tool requests (as a model would emit inside one assistant message)
+# and prints the id-correlated tool_result for each. Load-bearing facts:
+#   1. 3 requests in -> 3 results out, never dropped
+#   2. each result's id (t1/t2/t3) matches the request that produced it
+#   3. the local "echo" tool and the MCP "calc__add" extension both succeed
+#   4. an unknown tool ("ghost__vanish") becomes an error-flagged result, not a
+#      crash and not a silent omission
+#
+# `go run . -v` additionally prints each request's category (echo / calc__add /
+# ghost__vanish are all "other"; shell/read/write names map to their category).
+
+[s06] dispatched 3 requests -> 3 results
+       id=t1 isError=false result=hi
+       id=t2 isError=false result=5
+       id=t3 isError=true  result=unknown tool: "ghost__vanish"

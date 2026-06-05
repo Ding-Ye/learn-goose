@@ -1,0 +1,30 @@
+# Expected output SHAPE for s03. Two demos: the offline mock (byte-exact) and a
+# real streaming run (shape only — LLM output is non-deterministic).
+#
+# ---------------------------------------------------------------------------
+# 1) Offline, no API key:  s03 -mock -stream "hi"
+#
+#    The mock replays two text deltas then a done chunk. With -stream you see the
+#    deltas arrive (printed back-to-back, so they read as one line) then [done]:
+
+[s03] provider=mock model=mock
+Hello from the mock provider.
+[done] in=7 out=5
+
+#    Without -stream (collected):  s03 -mock "hi"
+#    Same text on stdout, [done] on stderr — Complete drained the same stream.
+
+# ---------------------------------------------------------------------------
+# 2) Real backend:  export ANTHROPIC_API_KEY=...  &&  s03 -stream "say pong"
+#
+# Load-bearing facts of a correct run:
+#   1. a "[s03] provider=anthropic model=..." banner on stderr
+#   2. assistant text streams to stdout token-by-token (no long pause)
+#   3. a final "[done] in=<n> out=<n>" line on stderr with token counts
+#   4. exit status 0
+#
+# A typical -stream run (stdout interleaved with stderr):
+
+[s03] provider=anthropic model=claude-sonnet-4-6
+pong
+[done] in=11 out=3

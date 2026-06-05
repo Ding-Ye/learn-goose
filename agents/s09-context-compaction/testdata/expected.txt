@@ -1,0 +1,41 @@
+# Expected output SHAPE for s09. The demo is fully offline + deterministic (the
+# fakeProvider returns a fixed summary), so the lines below are byte-stable apart
+# from the synthesized question count.
+#
+# ---------------------------------------------------------------------------
+# 1) Default run (over threshold):  s09
+#
+#    8 turns => 16 messages. With a 120-token window the agent-visible history is
+#    ~368 tokens (ratio ~3.07 > 0.80), so compaction fires. Afterward the model
+#    sees just the summary + continuation + the preserved last user question,
+#    while the user still sees the full history.
+
+[s09] 16 messages, ~368 agent-visible tokens, limit=120, ratio=3.07, threshold=0.80
+over threshold — compacting...
+
+compacted: 19 total messages
+  agent now sees 3 messages (~107 tokens, down from ~368)
+  user still sees 17 messages (full history preserved)
+  summarization usage: in=403 out=22
+
+what the MODEL reads after compaction:
+  [user]    [summary] User asked a series of questions; assistant answered …
+  [assistant] Your context was compacted. The previous message contains a sum…
+  [user]    Question 8: can you explain part 8 of the design in some detail…
+
+# ---------------------------------------------------------------------------
+# 2) Under threshold:  s09 -turns 2
+#
+#    4 messages, ~92 tokens, ratio 0.77 < 0.80 — nothing happens.
+
+[s09] 4 messages, ~92 agent-visible tokens, limit=120, ratio=0.77, threshold=0.80
+under threshold — no compaction needed; conversation passes through unchanged.
+
+# ---------------------------------------------------------------------------
+# Load-bearing facts of a correct run:
+#   1. the banner reports message count, agent-visible tokens, and the ratio
+#   2. compaction only fires when ratio > threshold (and 0<threshold<1)
+#   3. after compaction the AGENT message count drops sharply (summary replaces
+#      history) while the USER count stays high (full history preserved)
+#   4. the model's post-compaction view is: summary (user role) -> continuation
+#      (assistant role) -> preserved live user question

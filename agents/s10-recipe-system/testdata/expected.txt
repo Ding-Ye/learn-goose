@@ -1,0 +1,9 @@
+recipe: Topic Explainer (v1.0.0)
+description: Explain a technical topic at a chosen depth and tone.
+settings: provider=anthropic model=claude-3-5-sonnet temperature=0.2 max_turns=5
+parameters (3):
+  - level [string, optional] default=beginner
+  - tone [string, optional] default=friendly
+  - topic [string, required] default=-
+rendered instructions: You are a patient teacher. Explain things in a friendly tone and keep examples concrete.
+rendered prompt: Explain the Go scheduler to a intermediate audience.

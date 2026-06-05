@@ -20,15 +20,15 @@
 | # | 章节 | 机制 | 文档 |
 |---|------|------|------|
 | s01 | [最小 Agent 回合循环](docs/zh/s01-minimum-agent-loop.md) | Agent 回合循环骨架（send → reply → 有工具就执行再循环，否则停） | ✅ |
-| s02 | 消息与内容类型 | MessageContent 标签联合 + Anthropic 线缆形状序列化 | ⏳ |
-| s03 | Provider 抽象与流式 | `Provider` 接口 + 流式 chunk + 真实 Anthropic SSE | ⏳ |
-| s04 | 系统提示词模板渲染 | `text/template` 渲染系统提示词 + 用户覆盖 | ⏳ |
-| s05 | MCP 扩展客户端 | stdio JSON-RPC 的 MCP 客户端（goose 没有原生工具） | ⏳ |
-| s06 | 工具分发路由 | 工具分类 + 路由 + 按 id 关联响应 | ⏳ |
-| s07 | 工具审批与权限 | 审批门 + 权限缓存（once / always）+ 只读自动放行 | ⏳ |
-| s08 | 会话持久化 | 带 schema 版本的会话存储（对话 / 元数据 / token） | ⏳ |
-| s09 | 上下文压缩 | 超过阈值时摘要旧消息、保留近期 | ⏳ |
-| s10 | Recipe 配方系统 | YAML 参数化 agent 配置 + 模板替换 | ⏳ |
+| s02 | [消息与内容类型](docs/zh/s02-message-content-types.md) | MessageContent 标签联合 + Anthropic 线缆形状序列化 | ✅ |
+| s03 | [Provider 抽象与流式](docs/zh/s03-provider-abstraction.md) | `Provider` 接口 + 流式 chunk + 真实 Anthropic SSE | ✅ |
+| s04 | [系统提示词模板渲染](docs/zh/s04-system-prompt-templating.md) | `text/template` 渲染系统提示词 + 用户覆盖 | ✅ |
+| s05 | [MCP 扩展客户端](docs/zh/s05-mcp-extension-client.md) | stdio JSON-RPC 的 MCP 客户端（goose 没有原生工具） | ✅ |
+| s06 | [工具分发路由](docs/zh/s06-tool-dispatch-router.md) | 工具分类 + 路由 + 按 id 关联响应 | ✅ |
+| s07 | [工具审批与权限](docs/zh/s07-tool-approval-permissions.md) | 审批门 + 权限缓存（once / always）+ 只读自动放行 | ✅ |
+| s08 | [会话持久化](docs/zh/s08-session-persistence.md) | 带 schema 版本的会话存储（对话 / 元数据 / token） | ✅ |
+| s09 | [上下文压缩](docs/zh/s09-context-compaction.md) | 超过阈值时摘要旧消息、保留近期 | ✅ |
+| s10 | [Recipe 配方系统](docs/zh/s10-recipe-system.md) | YAML 参数化 agent 配置 + 模板替换 | ✅ |
 | s_full | 集成完整 Agent | 把以上机制接成一个可运行的 CLI agent | ⏳ |
 | A | [附录 A · 扩展即 MCP 服务器](docs/zh/appendix-a-extensions-as-mcp-servers.md) | goose 的标志性设计：没有原生工具，一切皆 MCP 服务器 | ⏳ |
 | B | [附录 B · 上游源码导读地图](docs/zh/appendix-b-upstream-map.md) | 每章 ↔ 上游文件/行号对照，外加未覆盖模块巡览 | ⏳ |

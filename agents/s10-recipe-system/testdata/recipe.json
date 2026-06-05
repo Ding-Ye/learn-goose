@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "title": "Topic Explainer",
+  "description": "Explain a technical topic at a chosen depth and tone.",
+  "instructions": "You are a patient teacher. Explain things in a {{ tone }} tone and keep examples concrete.",
+  "prompt": "Explain {{ topic }} to a {{ level }} audience.",
+  "settings": {
+    "goose_provider": "anthropic",
+    "goose_model": "claude-3-5-sonnet",
+    "temperature": 0.2,
+    "max_turns": 5
+  },
+  "parameters": [
+    {
+      "key": "topic",
+      "input_type": "string",
+      "requirement": "required",
+      "description": "The subject to explain"
+    },
+    {
+      "key": "level",
+      "input_type": "string",
+      "requirement": "optional",
+      "description": "Audience expertise level",
+      "default": "beginner"
+    },
+    {
+      "key": "tone",
+      "input_type": "string",
+      "requirement": "optional",
+      "description": "Teaching tone",
+      "default": "friendly"
+    }
+  ]
+}

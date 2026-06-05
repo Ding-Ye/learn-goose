@@ -1,0 +1,38 @@
+== Conversation (human view) ==
+[0] user: "What is 6 x 7?"
+[1] assistant: "Let me compute that."
+      tool_use toolu_01 -> calculator(6 * 7)
+[2] user: ""
+
+== Wire JSON (assistant turn) ==
+{
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "The user wants arithmetic; I'll use the calc tool."
+    },
+    {
+      "type": "text",
+      "text": "Let me compute that."
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01",
+      "name": "calculator",
+      "input": {
+        "expression": "6 * 7"
+      }
+    }
+  ],
+  "created": 1700000001
+}
+
+== Round-trip check ==
+role match:          true
+block count match:   true
+tool requests:       1
+text after filter:   "Let me compute that."
+
+== Error tool_result wire ==
+{"type":"tool_result","tool_use_id":"toolu_99","content":"division by zero","is_error":true}

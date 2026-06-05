@@ -1,0 +1,22 @@
+# Expected output for: go run .   (the in-process MCP demo)
+#
+# Unlike s01 (which talks to a real LLM), s05's demo is fully deterministic — it
+# drives the bundled fake MCP server, so this transcript is byte-exact. The
+# load-bearing facts you should see:
+#   1. initialize handshake reports the server identity + protocol version
+#   2. tools/list returns exactly 2 tools (echo, add) with descriptions
+#   3. echo round-trips its argument; add returns 5 for (2,3)
+#   4. an unknown tool surfaces as a JSON-RPC protocol error (code -32602),
+#      NOT a result with isError=true
+#
+# `go run . -exec` (the os/exec subprocess transport) prints the identical
+# transcript — same client code, different pipe.
+
+[s05] initialized server=fake-mcp v0.1.0 protocol=2025-03-26
+[s05] instructions: A demo MCP server exposing echo and add.
+[s05] 2 tools:
+       - echo: Echo back the provided text.
+       - add: Add two integers a and b.
+[s05] echo -> "pong" (isError=false)
+[s05] add(2,3) -> 5
+[s05] call nope -> error (expected): jsonrpc error -32602: unknown tool: nope

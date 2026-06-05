@@ -20,15 +20,15 @@ English · [中文](./README.md)
 | # | Chapter | Mechanism | Doc |
 |---|---------|-----------|-----|
 | s01 | [Minimum agent reply loop](docs/en/s01-minimum-agent-loop.md) | The reply-loop skeleton (send → reply → run tool & loop, else stop) | ✅ |
-| s02 | Message & content types | The MessageContent tagged union + Anthropic wire-shape serialization | ⏳ |
-| s03 | Provider abstraction + streaming | The `Provider` interface + streaming chunks + real Anthropic SSE | ⏳ |
-| s04 | System prompt templating | `text/template` rendering of the system prompt + user overrides | ⏳ |
-| s05 | MCP extension client | A stdio JSON-RPC MCP client (goose has no native tools) | ⏳ |
-| s06 | Tool dispatch router | Tool categorization + routing + correlating responses by id | ⏳ |
-| s07 | Tool approval & permissions | An approval gate + decision cache (once / always) + read-only auto-pass | ⏳ |
-| s08 | Session persistence | Schema-versioned session storage (conversation / metadata / tokens) | ⏳ |
-| s09 | Context compaction | Summarizing old messages past a threshold, preserving recent ones | ⏳ |
-| s10 | Recipe system | YAML parameterized agent configs + template substitution | ⏳ |
+| s02 | [Message & content types](docs/en/s02-message-content-types.md) | The MessageContent tagged union + Anthropic wire-shape serialization | ✅ |
+| s03 | [Provider abstraction + streaming](docs/en/s03-provider-abstraction.md) | The `Provider` interface + streaming chunks + real Anthropic SSE | ✅ |
+| s04 | [System prompt templating](docs/en/s04-system-prompt-templating.md) | `text/template` rendering of the system prompt + user overrides | ✅ |
+| s05 | [MCP extension client](docs/en/s05-mcp-extension-client.md) | A stdio JSON-RPC MCP client (goose has no native tools) | ✅ |
+| s06 | [Tool dispatch router](docs/en/s06-tool-dispatch-router.md) | Tool categorization + routing + correlating responses by id | ✅ |
+| s07 | [Tool approval & permissions](docs/en/s07-tool-approval-permissions.md) | An approval gate + decision cache (once / always) + read-only auto-pass | ✅ |
+| s08 | [Session persistence](docs/en/s08-session-persistence.md) | Schema-versioned session storage (conversation / metadata / tokens) | ✅ |
+| s09 | [Context compaction](docs/en/s09-context-compaction.md) | Summarizing old messages past a threshold, preserving recent ones | ✅ |
+| s10 | [Recipe system](docs/en/s10-recipe-system.md) | YAML parameterized agent configs + template substitution | ✅ |
 | s_full | Integrated full agent | Wiring the mechanisms above into a runnable CLI agent | ⏳ |
 | A | [Appendix A · Extensions as MCP servers](docs/en/appendix-a-extensions-as-mcp-servers.md) | goose's defining choice: no native tools — every capability is an MCP server | ⏳ |
 | B | [Appendix B · Upstream source-reading map](docs/en/appendix-b-upstream-map.md) | Each chapter ↔ upstream file/line ranges, plus a tour of uncovered modules | ⏳ |

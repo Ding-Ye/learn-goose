@@ -1,3 +1,14 @@
 go 1.23
 
-use ./agents/s01-minimum-agent-loop
+use (
+	./agents/s01-minimum-agent-loop
+	./agents/s02-message-content-types
+	./agents/s03-provider-abstraction
+	./agents/s04-system-prompt-templating
+	./agents/s05-mcp-extension-client
+	./agents/s06-tool-dispatch-router
+	./agents/s07-tool-approval-permissions
+	./agents/s08-session-persistence
+	./agents/s09-context-compaction
+	./agents/s10-recipe-system
+)

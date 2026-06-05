@@ -21,6 +21,15 @@ jobs:
       matrix:
         session:
           - s01-minimum-agent-loop
+          - s02-message-content-types
+          - s03-provider-abstraction
+          - s04-system-prompt-templating
+          - s05-mcp-extension-client
+          - s06-tool-dispatch-router
+          - s07-tool-approval-permissions
+          - s08-session-persistence
+          - s09-context-compaction
+          - s10-recipe-system
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5

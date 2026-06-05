@@ -1,0 +1,16 @@
+== Created ==
+20260605_1  type=user  schema=v2
+20260605_2  type=scheduled  schema=v2
+
+== List (headers only, newest first) ==
+20260605_1  "Refactor the parser" msgs=3 tokens=25
+20260605_2  "Nightly lint"       msgs=0 tokens=0
+
+== Reopen (simulated restart) ==
+loaded 20260605_1 with 3 messages, 25 tokens
+  [0] user: "Where is the tokenizer?"
+  [1] assistant: "It lives in lexer.go."
+  [2] user: "Thanks!"
+
+== Unknown id ==
+get nope_1 -> session not found: "nope_1"
